@@ -18,6 +18,7 @@
   // every curve is a shareable link — written on replay (drag release, preset,
   // replay button), not per pointermove, so dragging doesn't spam replaceState
   $effect(() => {
+    // eslint-disable-next-line no-unused-expressions
     playground.replayToken
     const curve = untrack(() => playground.bezier)
     const url = new URL(location.href)
