@@ -18,7 +18,7 @@
 
 <section aria-labelledby='presets-heading'>
   <h2 id='presets-heading'>the sticker sheet</h2>
-  <p class='hint'>peel one off — every preset snaps into the editor.</p>
+  <p class='hint'>peel one off: these are some common presets.</p>
   <ul>
     {#each presets as p (p.name)}
       <li>

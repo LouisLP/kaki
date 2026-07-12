@@ -34,7 +34,7 @@
         <span class='mascot' aria-hidden='true'><Persimmon /></span>
         kaki
       </h1>
-      <p>an easing playground — grab the curve, watch the persimmon go</p>
+      <p>an easing playground: grab the curve, watch the persimmon go</p>
     </hgroup>
     <ThemeToggle />
   </header>
@@ -56,7 +56,7 @@
   <footer>
     <p>
       <small>
-        wears the <b>Kabuki</b> palette · built with Svelte 5 · no persimmons were bruised
+        built with Svelte · no persimmons were bruised
       </small>
     </p>
   </footer>
@@ -124,9 +124,5 @@
   footer {
     margin-block-start: var(--space-3xl);
     color: var(--color-text-muted);
-  }
-
-  footer b {
-    color: var(--color-accent-subtle-fg);
   }
 </style>
