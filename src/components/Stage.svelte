@@ -1,29 +1,29 @@
-<script lang="ts">
+<script lang='ts'>
   import { playground } from '../lib/playground.svelte'
   import Persimmon from './Persimmon.svelte'
 </script>
 
-<figure class="stage" style:--curve={playground.css} style:--duration="{playground.durationMs}ms">
+<figure class='stage' style:--curve={playground.css} style:--duration='{playground.durationMs}ms'>
   {#key playground.replayToken}
-    <div class="track" data-property={playground.property}>
-      <div class="actor">
+    <div class='track' data-property={playground.property}>
+      <div class='actor'>
         <Persimmon />
       </div>
     </div>
   {/key}
-  <button class="replay" onclick={() => playground.replay()} aria-label="Replay animation">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
+  <button class='replay' onclick={() => playground.replay()} aria-label='Replay animation'>
+    <svg viewBox='0 0 24 24' aria-hidden='true'>
       <path
-        d="M4 12a8 8 0 1 1 2.6 5.9"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.6"
-        stroke-linecap="round"
+        d='M4 12a8 8 0 1 1 2.6 5.9'
+        fill='none'
+        stroke='currentColor'
+        stroke-width='2.6'
+        stroke-linecap='round'
       />
-      <path d="M4 22v-5h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+      <path d='M4 22v-5h5' fill='none' stroke='currentColor' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' />
     </svg>
   </button>
-  <figcaption class="visually-hidden">
+  <figcaption class='visually-hidden'>
     Live preview: the persimmon animates with the current easing curve.
   </figcaption>
 </figure>

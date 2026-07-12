@@ -1,5 +1,6 @@
-<script lang="ts">
-  import { playground, PREVIEW_PROPERTIES, type PreviewProperty } from '../lib/playground.svelte'
+<script lang='ts'>
+  import type { PreviewProperty } from '../lib/playground.svelte'
+  import { playground, PREVIEW_PROPERTIES } from '../lib/playground.svelte'
 
   function pick(property: PreviewProperty) {
     playground.property = property
@@ -8,18 +9,18 @@
 </script>
 
 <fieldset>
-  <legend class="visually-hidden">Preview property</legend>
+  <legend class='visually-hidden'>Preview property</legend>
   {#each PREVIEW_PROPERTIES as property (property)}
     <label>
       <input
-        type="radio"
-        name="preview-property"
+        type='radio'
+        name='preview-property'
         value={property}
         checked={playground.property === property}
         onchange={() => pick(property)}
-        class="visually-hidden"
+        class='visually-hidden'
       />
-      <span class="pill">{property}</span>
+      <span class='pill'>{property}</span>
     </label>
   {/each}
 </fieldset>

@@ -1,16 +1,16 @@
-<script lang="ts">
+<script lang='ts'>
   import { playground } from '../lib/playground.svelte'
 </script>
 
 <label>
-  <span class="name">duration</span>
+  <span class='name'>duration</span>
   <input
-    type="range"
-    min="200"
-    max="2000"
-    step="50"
+    type='range'
+    min='200'
+    max='2000'
+    step='50'
     value={playground.durationMs}
-    oninput={(e) => (playground.durationMs = Number(e.currentTarget.value))}
+    oninput={e => (playground.durationMs = Number(e.currentTarget.value))}
     onchange={() => playground.replay()}
   />
   <output>{playground.durationMs}ms</output>

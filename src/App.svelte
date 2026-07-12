@@ -1,4 +1,5 @@
-<script lang="ts">
+<script lang='ts'>
+  import { untrack } from 'svelte'
   import CurveEditor from './components/CurveEditor.svelte'
   import DurationSlider from './components/DurationSlider.svelte'
   import OutputBar from './components/OutputBar.svelte'
@@ -7,12 +8,12 @@
   import PropertyPicker from './components/PropertyPicker.svelte'
   import Stage from './components/Stage.svelte'
   import ThemeToggle from './components/ThemeToggle.svelte'
-  import { untrack } from 'svelte'
   import { playground } from './lib/playground.svelte'
   import { CURVE_PARAM, decodeCurve, encodeCurve } from './lib/urlState'
 
   const fromUrl = decodeCurve(new URLSearchParams(location.search).get(CURVE_PARAM))
-  if (fromUrl) playground.setCurve(fromUrl)
+  if (fromUrl)
+    playground.setCurve(fromUrl)
 
   // every curve is a shareable link — written on replay (drag release, preset,
   // replay button), not per pointermove, so dragging doesn't spam replaceState
@@ -25,11 +26,11 @@
   })
 </script>
 
-<div class="page">
+<div class='page'>
   <header>
     <hgroup>
       <h1>
-        <span class="mascot" aria-hidden="true"><Persimmon /></span>
+        <span class='mascot' aria-hidden='true'><Persimmon /></span>
         kaki
       </h1>
       <p>an easing playground — grab the curve, watch the persimmon go</p>
@@ -38,9 +39,9 @@
   </header>
 
   <main>
-    <section class="hero" aria-label="Easing editor and preview">
+    <section class='hero' aria-label='Easing editor and preview'>
       <CurveEditor />
-      <div class="side">
+      <div class='side'>
         <Stage />
         <PropertyPicker />
         <DurationSlider />

@@ -3,7 +3,8 @@
  * and a replay token the stage keys on to restart its CSS animation.
  */
 
-import { clamp, clampBezier, round2, toCss, DEFAULT_BEZIER, X_MAX, X_MIN, Y_MAX, Y_MIN, type Bezier } from './bezier'
+import type { Bezier } from './bezier'
+import { clamp, clampBezier, DEFAULT_BEZIER, round2, toCss, X_MAX, X_MIN, Y_MAX, Y_MIN } from './bezier'
 
 export type PreviewProperty = 'move' | 'scale' | 'spin' | 'fade'
 
@@ -37,7 +38,8 @@ class Playground {
     this.y1 = c.y1
     this.x2 = c.x2
     this.y2 = c.y2
-    if (options.replay) this.replay()
+    if (options.replay)
+this.replay()
   }
 
   /** Live drag updates — clamped and snapped, no replay until release. */
@@ -47,14 +49,16 @@ class Playground {
     if (which === 1) {
       this.x1 = cx
       this.y1 = cy
-    } else {
+    }
+ else {
       this.x2 = cx
       this.y2 = cy
     }
   }
 
   nudgeHandle(which: 1 | 2, dx: number, dy: number) {
-    if (which === 1) this.setHandle(1, this.x1 + dx, this.y1 + dy)
+    if (which === 1)
+this.setHandle(1, this.x1 + dx, this.y1 + dy)
     else this.setHandle(2, this.x2 + dx, this.y2 + dy)
   }
 }

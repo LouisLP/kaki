@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { presets } from './presets'
 import { clampBezier, X_MAX, X_MIN, Y_MAX, Y_MIN } from './bezier'
+import { presets } from './presets'
 
 describe('presets', () => {
   it('has unique names', () => {
-    const names = presets.map((p) => p.name)
+    const names = presets.map(p => p.name)
     expect(new Set(names).size).toBe(names.length)
   })
 

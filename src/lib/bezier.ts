@@ -47,9 +47,9 @@ export function toCss(b: Bezier): string {
 
 export function bezierEquals(a: Bezier, b: Bezier, epsilon = 0.005): boolean {
   return (
-    Math.abs(a.x1 - b.x1) < epsilon &&
-    Math.abs(a.y1 - b.y1) < epsilon &&
-    Math.abs(a.x2 - b.x2) < epsilon &&
-    Math.abs(a.y2 - b.y2) < epsilon
+    Math.abs(a.x1 - b.x1) < epsilon
+    && Math.abs(a.y1 - b.y1) < epsilon
+    && Math.abs(a.x2 - b.x2) < epsilon
+    && Math.abs(a.y2 - b.y2) < epsilon
   )
 }

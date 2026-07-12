@@ -5,10 +5,12 @@ export interface Preset {
   bezier: Bezier
 }
 
-const preset = (name: string, x1: number, y1: number, x2: number, y2: number): Preset => ({
-  name,
-  bezier: { x1, y1, x2, y2 },
-})
+function preset(name: string, x1: number, y1: number, x2: number, y2: number): Preset {
+  return {
+    name,
+    bezier: { x1, y1, x2, y2 },
+  }
+}
 
 /**
  * Every curve that fits a single cubic-bezier: the CSS keywords plus the

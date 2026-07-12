@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { decodeCurve, encodeCurve } from './urlState'
 import { Y_MAX } from './bezier'
+import { decodeCurve, encodeCurve } from './urlState'
 
 describe('encodeCurve / decodeCurve', () => {
   it('round-trips a curve', () => {

@@ -1,7 +1,8 @@
-<script lang="ts">
+<script lang='ts'>
+  import type { Preset } from '../lib/presets'
   import { bezierEquals } from '../lib/bezier'
-  import { presets, type Preset } from '../lib/presets'
   import { playground } from '../lib/playground.svelte'
+  import { presets } from '../lib/presets'
 
   // mini-thumb coordinate mapping (y compressed like the main editor)
   const tx = (x: number) => 8 + x * 48
@@ -15,17 +16,17 @@
   }
 </script>
 
-<section aria-labelledby="presets-heading">
-  <h2 id="presets-heading">the sticker sheet</h2>
-  <p class="hint">peel one off — every preset snaps into the editor.</p>
+<section aria-labelledby='presets-heading'>
+  <h2 id='presets-heading'>the sticker sheet</h2>
+  <p class='hint'>peel one off — every preset snaps into the editor.</p>
   <ul>
     {#each presets as p (p.name)}
       <li>
         <button class:active={bezierEquals(p.bezier, playground.bezier)} onclick={() => apply(p)}>
-          <svg viewBox="0 0 64 68" aria-hidden="true">
+          <svg viewBox='0 0 64 68' aria-hidden='true'>
             <path d={thumbPath(p)} />
-            <circle class="dot" cx={tx(0)} cy={ty(0)} r="3" />
-            <circle class="dot" cx={tx(1)} cy={ty(1)} r="3" />
+            <circle class='dot' cx={tx(0)} cy={ty(0)} r='3' />
+            <circle class='dot' cx={tx(1)} cy={ty(1)} r='3' />
           </svg>
           <span>{p.name}</span>
         </button>

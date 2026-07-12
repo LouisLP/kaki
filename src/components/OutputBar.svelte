@@ -1,4 +1,4 @@
-<script lang="ts">
+<script lang='ts'>
   import { formatNumber } from '../lib/bezier'
   import { playground } from '../lib/playground.svelte'
 
@@ -8,7 +8,8 @@
   async function copy() {
     try {
       await navigator.clipboard.writeText(playground.css)
-    } catch {
+    }
+    catch {
       // clipboard API can be unavailable (permissions, non-secure contexts)
       const scratch = document.createElement('textarea')
       scratch.value = playground.css
@@ -23,15 +24,15 @@
   }
 </script>
 
-<div class="output">
+<div class='output'>
   <code>
-    cubic-bezier(<span class="p1">{formatNumber(playground.x1)}, {formatNumber(playground.y1)}</span>,
-    <span class="p2">{formatNumber(playground.x2)}, {formatNumber(playground.y2)}</span>)
+    cubic-bezier(<span class='p1'>{formatNumber(playground.x1)}, {formatNumber(playground.y1)}</span>,
+    <span class='p2'>{formatNumber(playground.x2)}, {formatNumber(playground.y2)}</span>)
   </code>
   <button class:copied onclick={copy}>
     {copied ? 'copied!' : 'copy'}
   </button>
-  <span class="visually-hidden" aria-live="polite">{copied ? 'Copied to clipboard' : ''}</span>
+  <span class='visually-hidden' aria-live='polite'>{copied ? 'Copied to clipboard' : ''}</span>
 </div>
 
 <style>

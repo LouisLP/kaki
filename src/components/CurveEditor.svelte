@@ -1,4 +1,4 @@
-<script lang="ts">
+<script lang='ts'>
   import { playground } from '../lib/playground.svelte'
 
   // Curve space -> viewBox space. Y is mildly compressed (SX 150 vs SY 100)
@@ -34,13 +34,15 @@
   }
 
   function drag(which: 1 | 2, event: PointerEvent) {
-    if (dragging !== which) return
+    if (dragging !== which)
+      return
     const { x, y } = toCurveSpace(event)
     playground.setHandle(which, x, y)
   }
 
   function endDrag(which: 1 | 2) {
-    if (dragging !== which) return
+    if (dragging !== which)
+      return
     dragging = null
     playground.replay()
   }
@@ -57,7 +59,8 @@
     if (move) {
       event.preventDefault()
       playground.nudgeHandle(which, move[0], move[1])
-    } else if (event.key === 'Enter' || event.key === ' ') {
+    }
+    else if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault()
       playground.replay()
     }
@@ -69,58 +72,58 @@
   ])
 </script>
 
-<div class="editor">
+<div class='editor'>
   <svg
     bind:this={svgEl}
-    viewBox="0 0 {W} {H}"
-    role="group"
-    aria-label="Cubic bezier curve editor. Two draggable control points shape the easing curve."
+    viewBox='0 0 {W} {H}'
+    role='group'
+    aria-label='Cubic bezier curve editor. Two draggable control points shape the easing curve.'
   >
     <defs>
-      <linearGradient id="curve-gradient" x1="0%" y1="100%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="var(--color-accent-default)" />
-        <stop offset="100%" stop-color="var(--color-secondary-default)" />
+      <linearGradient id='curve-gradient' x1='0%' y1='100%' x2='100%' y2='0%'>
+        <stop offset='0%' stop-color='var(--color-accent-default)' />
+        <stop offset='100%' stop-color='var(--color-secondary-default)' />
       </linearGradient>
     </defs>
 
     <!-- unit square: where a well-behaved curve lives -->
-    <rect class="plot" x={px(0)} y={py(1)} width={SX} height={SY} rx="4" />
+    <rect class='plot' x={px(0)} y={py(1)} width={SX} height={SY} rx='4' />
     {#each [0.25, 0.5, 0.75] as f (f)}
-      <line class="gridline" x1={px(f)} y1={py(1)} x2={px(f)} y2={py(0)} />
-      <line class="gridline" x1={px(0)} y1={py(f)} x2={px(1)} y2={py(f)} />
+      <line class='gridline' x1={px(f)} y1={py(1)} x2={px(f)} y2={py(0)} />
+      <line class='gridline' x1={px(0)} y1={py(f)} x2={px(1)} y2={py(f)} />
     {/each}
 
     <!-- linear reference -->
-    <line class="linear-ref" x1={px(0)} y1={py(0)} x2={px(1)} y2={py(1)} />
+    <line class='linear-ref' x1={px(0)} y1={py(0)} x2={px(1)} y2={py(1)} />
 
     <!-- the curve -->
-    <path class="curve" d={curvePath} />
+    <path class='curve' d={curvePath} />
 
     <!-- handle arms + endpoints -->
     {#each handles as h (h.which)}
-      <line class="arm {h.tone}" x1={px(h.from.x)} y1={py(h.from.y)} x2={px(h.x)} y2={py(h.y)} />
-      <rect class="endpoint" x={px(h.from.x) - 4.5} y={py(h.from.y) - 4.5} width="9" height="9" rx="2" />
+      <line class='arm {h.tone}' x1={px(h.from.x)} y1={py(h.from.y)} x2={px(h.x)} y2={py(h.y)} />
+      <rect class='endpoint' x={px(h.from.x) - 4.5} y={py(h.from.y) - 4.5} width='9' height='9' rx='2' />
     {/each}
 
     {#each handles as h (h.which)}
       <circle
-        class="handle {h.tone}"
+        class='handle {h.tone}'
         class:dragging={dragging === h.which}
         cx={px(h.x)}
         cy={py(h.y)}
-        r="11"
-        tabindex="0"
-        role="slider"
-        aria-label="Control point {h.which}"
-        aria-valuemin="0"
-        aria-valuemax="1"
+        r='11'
+        tabindex='0'
+        role='slider'
+        aria-label='Control point {h.which}'
+        aria-valuemin='0'
+        aria-valuemax='1'
         aria-valuenow={h.x}
-        aria-valuetext="x {h.x}, y {h.y}. Arrow keys to adjust, Enter to replay."
-        onpointerdown={(e) => startDrag(h.which, e)}
-        onpointermove={(e) => drag(h.which, e)}
+        aria-valuetext='x {h.x}, y {h.y}. Arrow keys to adjust, Enter to replay.'
+        onpointerdown={e => startDrag(h.which, e)}
+        onpointermove={e => drag(h.which, e)}
         onpointerup={() => endDrag(h.which)}
         onpointercancel={() => endDrag(h.which)}
-        onkeydown={(e) => handleKey(h.which, e)}
+        onkeydown={e => handleKey(h.which, e)}
       />
     {/each}
   </svg>

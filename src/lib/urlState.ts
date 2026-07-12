@@ -3,7 +3,8 @@
  * history.replaceState wiring lives in App.svelte.
  */
 
-import { clampBezier, type Bezier } from './bezier'
+import type { Bezier } from './bezier'
+import { clampBezier } from './bezier'
 
 export const CURVE_PARAM = 'curve'
 
@@ -12,9 +13,11 @@ export function encodeCurve(b: Bezier): string {
 }
 
 export function decodeCurve(raw: string | null): Bezier | null {
-  if (!raw) return null
+  if (!raw)
+    return null
   const parts = raw.split(',').map(Number)
-  if (parts.length !== 4 || parts.some((n) => !Number.isFinite(n))) return null
+  if (parts.length !== 4 || parts.some(n => !Number.isFinite(n)))
+    return null
   const [x1, y1, x2, y2] = parts
   return clampBezier({ x1, y1, x2, y2 })
 }
