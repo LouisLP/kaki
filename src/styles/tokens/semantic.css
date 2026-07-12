@@ -1,0 +1,114 @@
+/**
+ * Kabuki — semantic tokens, adapted for kaki (the easing playground).
+ *
+ * Intent-based names referencing primitives (tokens/primitives.css).
+ * Components consume ONLY these tokens, never sumi/kaki/seiji directly.
+ * (One sanctioned exception: the mascot tokens at the bottom are themselves
+ * the semantic layer for the persimmon artwork.)
+ *
+ * Every color is wrapped in light-dark(light, dark). The theme is dark-first:
+ * dark values are the canonical curtain palette, light values mirror the same
+ * stepping from the opposite end of each scale. `color-scheme` below makes
+ * dark the default; set data-theme on <html> to switch.
+ *
+ * Kaki and seiji are co-equal interactive hues — kaki for primary actions,
+ * seiji for secondary ones. In this app the pairing also has a job: the two
+ * bezier control handles are one kaki, one seiji, so "which handle am I
+ * dragging" reads as a hue, everywhere (editor, output string, focus).
+ */
+
+/* Dark is the default theme. Opt into light explicitly. */
+:root {
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root {
+  /* ------------------------------------------------------------------ */
+  /* Surface — surfaces step away from the canvas: darker in dark mode,  */
+  /* grayer in light mode                                                */
+  /* ------------------------------------------------------------------ */
+  --color-bg-canvas: light-dark(var(--sumi-0), var(--sumi-950));
+  --color-bg-surface: light-dark(var(--sumi-50), var(--sumi-900));
+  --color-bg-surface-raised: light-dark(var(--sumi-100), var(--sumi-800));
+  --color-bg-surface-hover: light-dark(var(--sumi-200), var(--sumi-700));
+  --color-border-default: light-dark(var(--sumi-200), var(--sumi-700));
+  --color-border-subtle: light-dark(var(--sumi-100), var(--sumi-800));
+  /* Chunky card outlines — darker than border-default so shapes read as drawn */
+  --color-border-ink: light-dark(var(--sumi-950), var(--sumi-600));
+
+  /* ------------------------------------------------------------------ */
+  /* Text                                                                */
+  /* ------------------------------------------------------------------ */
+  --color-text-primary: light-dark(var(--sumi-950), var(--sumi-50));
+  --color-text-secondary: light-dark(var(--sumi-600), var(--sumi-300));
+  --color-text-muted: light-dark(var(--sumi-500), var(--sumi-400));
+
+  /* Kaki stays mid-lightness in both themes, so dark text always wins on it */
+  --color-text-on-accent: var(--sumi-950);
+
+  /* ------------------------------------------------------------------ */
+  /* Accent — primary interactive (kaki)                                 */
+  /* ------------------------------------------------------------------ */
+  --color-accent-default: light-dark(var(--kaki-600), var(--kaki-500));
+  --color-accent-hover: light-dark(var(--kaki-500), var(--kaki-400));
+  --color-accent-active: light-dark(var(--kaki-700), var(--kaki-600));
+  --color-accent-subtle-bg: light-dark(var(--kaki-50), var(--kaki-950));
+  --color-accent-subtle-fg: light-dark(var(--kaki-800), var(--kaki-300));
+
+  /* Focus stays on kaki regardless of which control is focused, so focus
+     state reads consistently across the two hues */
+  --color-focus-ring: light-dark(var(--kaki-600), var(--kaki-400));
+
+  /* ------------------------------------------------------------------ */
+  /* Secondary — co-equal interactive role (seiji)                       */
+  /* ------------------------------------------------------------------ */
+  --color-secondary-default: light-dark(var(--seiji-600), var(--seiji-500));
+  --color-secondary-hover: light-dark(var(--seiji-500), var(--seiji-400));
+  --color-secondary-active: light-dark(var(--seiji-700), var(--seiji-600));
+  --color-secondary-subtle-bg: light-dark(var(--seiji-50), var(--seiji-950));
+  --color-secondary-subtle-fg: light-dark(var(--seiji-800), var(--seiji-300));
+  --color-secondary-border: light-dark(var(--seiji-300), var(--seiji-700));
+
+  /* ------------------------------------------------------------------ */
+  /* Typography roles                                                    */
+  /* ------------------------------------------------------------------ */
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-display);
+  --font-code: var(--font-mono);
+
+  /* ------------------------------------------------------------------ */
+  /* Elevation — soft shadow for floaty things, hard offset "sticker"    */
+  /* shadow for the playful cards. The sticker shadow is ink-colored in  */
+  /* light mode and pure-black in dark mode.                             */
+  /* ------------------------------------------------------------------ */
+  --shadow-color: light-dark(oklch(20% 0.02 250 / 0.12), oklch(5% 0.01 250 / 0.5));
+  --shadow-sm: 0 1px 2px var(--shadow-color);
+  --shadow-md: 0 2px 8px var(--shadow-color);
+  --shadow-lg: 0 8px 24px var(--shadow-color);
+
+  --shadow-sticker-color: light-dark(var(--sumi-950), oklch(7% 0.008 250));
+  --shadow-sticker: 0.3rem 0.3rem 0 0 var(--shadow-sticker-color);
+  --shadow-sticker-sm: 0.2rem 0.2rem 0 0 var(--shadow-sticker-color);
+
+  /* ------------------------------------------------------------------ */
+  /* Focus                                                               */
+  /* ------------------------------------------------------------------ */
+  --focus-ring: var(--border-width-thick) solid var(--color-focus-ring);
+  --focus-ring-offset: 2px;
+
+  /* ------------------------------------------------------------------ */
+  /* Mascot — the persimmon. Sticker-style: always a near-white outline, */
+  /* always dark ink for the face, in both themes.                       */
+  /* ------------------------------------------------------------------ */
+  --color-mascot-body: var(--kaki-500);
+  --color-mascot-body-deep: var(--kaki-600);
+  --color-mascot-leaf: light-dark(var(--seiji-500), var(--seiji-400));
+  --color-mascot-stem: light-dark(var(--sumi-600), var(--sumi-500));
+  --color-mascot-ink: var(--sumi-950);
+  --color-mascot-outline: var(--sumi-0);
+  --color-mascot-blush: var(--kaki-700);
+}

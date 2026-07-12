@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="kaki — a playful cubic-bezier easing playground. Drag the curve, watch the persimmon go."
+    />
+    <title>kaki — an easing playground</title>
+    <script>
+      // Applied before first paint so a stored light preference never flashes dark
+      const theme = localStorage.getItem('kaki-theme')
+      if (theme === 'light' || theme === 'dark') {
+        document.documentElement.dataset.theme = theme
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
